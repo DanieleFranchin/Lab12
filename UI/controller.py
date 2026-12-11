@@ -59,5 +59,15 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_cammino_minimo(self):
+        try:
+            soglia = float(self._view.txt_soglia.value)
+        except ValueError:
+            self._view.show_alert("Valore soglia non valido.")
+            return
 
+        risultato = self._model.cerca_cammino_minimo(soglia)
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_3.controls.append(ft.Text("Cammmino Minimo:"))
+        for i in range(len(risultato)-1):
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{self._model._nodes[risultato[i]]} -->{self._model._nodes[risultato[i+1]]} [{self._model.G[risultato[i]][risultato[i+1]]["weight"]}]"))
