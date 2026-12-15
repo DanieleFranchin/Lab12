@@ -58,12 +58,14 @@ class Model:
 
     """Implementare la parte di ricerca del cammino minimo"""
     def cerca_cammino_minimo(self, soglia):
+
         for edge in self._edges:
             if edge[2]>soglia:
                 self.G2.add_edge(edge[0], edge[1], weight=edge[2])
         path = dict(nx.all_pairs_bellman_ford_path(self.G2))
         result=[]
         min = float("inf")
+
         for key1 in path:
             for key2 in path[key1]:
                 if len(path[key1][key2])>=3:
@@ -79,4 +81,6 @@ class Model:
                         result = path[key1][key2]
 
         return result
+
+
 
